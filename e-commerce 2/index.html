@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LUXORA — Luxury Redefined</title>
+    <meta name="description" content="LUXORA — Discover premium luxury fashion for the discerning. Shop exclusive collections, designer wear, and timeless elegance." />
+    <link rel="canonical" href="https://luxora.com" />
+    <meta property="og:title" content="LUXORA — Luxury Redefined" />
+    <meta property="og:description" content="Discover premium luxury fashion for the discerning." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=1200&h=630&fit=crop&auto=format" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Fonts & CDN -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" rel="stylesheet" />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="stylish.css" />
+</head>
+<body>
+
+    <!-- ============================================================
+    CURSOR GLOW
+    ============================================================ -->
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <!-- ============================================================
+    SCROLL PROGRESS
+    ============================================================ -->
+    <div id="scrollProgress"></div>
+
+    <!-- ============================================================
+    TOP ANNOUNCEMENT BAR
+    ============================================================ -->
+    <div class="announcement-bar">
+        <div class="container">
+            <span><i class="fas fa-gem"></i> Free Shipping on orders above ₹10,000</span>
+            <span class="d-none d-md-inline">|</span>
+            <span class="d-none d-md-inline"><i class="fas fa-phone"></i> +91 1800 123 4567</span>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    NAVBAR
+    ============================================================ -->
+    <nav class="navbar navbar-expand-xl" id="navbar">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                <span class="brand-logo">LUX<span class="gold">ORA</span></span>
+                <span class="brand-tagline">Luxury Redefined.</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+            aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="#shop">Shop</a></li>
+                <li class="nav-item"><a class="nav-link" href="#categories">Categories</a></li>
+                <li class="nav-item"><a class="nav-link" href="#men">Men</a></li>
+                <li class="nav-item"><a class="nav-link" href="#women">Women</a></li>
+                <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-actions d-flex align-items-center gap-2">
+                <button class="nav-icon search-toggle" id="searchToggle" aria-label="Search">
+                    <i class="fas fa-search"></i>
+                </button>
+                <a href="#login" class="nav-icon" aria-label="Account">
+                    <i class="fas fa-user"></i>
+                </a>
+                <a href="#wishlist" class="nav-icon position-relative" aria-label="Wishlist">
+                    <i class="fas fa-heart"></i>
+                    <span class="badge-count" id="wishlistCount">0</span>
+                </a>
+                <a href="#cart" class="nav-icon position-relative" aria-label="Cart">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="badge-count" id="cartCount">0</span>
+                </a>
+                <button class="dark-toggle" id="darkToggle" aria-label="Toggle theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- ============================================================
+SEARCH OVERLAY
+============================================================ -->
+<div class="search-overlay" id="searchOverlay">
+    <div class="search-overlay-content">
+        <button class="search-close" id="searchClose" aria-label="Close search">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="search-input-wrapper">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Search luxury fashion..." autofocus />
+        </div>
+        <div class="search-results" id="searchResults">
+            <p class="search-hint">Type to search our luxury collection...</p>
+        </div>
+        <div class="search-popular">
+            <span class="search-label">Popular Searches</span>
+            <div class="search-tags">
+                <span>Watches</span>
+                <span>Perfume</span>
+                <span>Leather Bag</span>
+                <span>Sneakers</span>
+                <span>Jacket</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================================
+PAGE SECTIONS
+============================================================ -->
+
+<!-- ========== HOME ========== -->
+<div id="home" class="page-section active">
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="container hero-container">
+            <div class="swiper hero-swiper" id="heroSwiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide hero-slide">
+                        <div class="row align-items-center">
+                            <div class="col-lg-6 hero-content">
+                                <span class="hero-badge">New Collection</span>
+                                <h1 class="hero-title">Timeless <span class="gold">Elegance</span></h1>
+                                <p class="hero-sub">Discover our latest luxury collection crafted for the discerning. Where tradition meets contemporary design.</p>
+                                <div class="hero-buttons">
+                                    <a href="#shop" class="btn-primary-custom">Explore Collection <i class="fas fa-arrow-right"></i></a>
+                                    <a href="#about" class="btn-outline-custom">Discover More</a>
+                                </div>
+                            </div>
+                            <div class="col-lg-6 hero-visual">
+                                <div class="hero-image-wrap">
+                                    <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=800&h=800&fit=crop&auto=format" alt="Luxury fashion" loading="lazy" />
+                                    <div class="hero-floating-card card-1"><i class="fas fa-star"></i> Best Seller</div>
+                                    <div class="hero-floating-card card-2"><i class="fas fa-gem"></i> Premium</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide hero-slide">
+                        <div class="row align-items-center">
+                            <div class="col-lg-6 hero-content">
+                                <span class="hero-badge">Exclusive</span>
+                                <h1 class="hero-title">Luxury <span class="gold">Redefined</span></h1>
+                                <p class="hero-sub">Experience the pinnacle of craftsmanship with our exclusive designer pieces.</p>
+                                <div class="hero-buttons">
+                                    <a href="#shop" class="btn-primary-custom">Shop Now <i class="fas fa-arrow-right"></i></a>
+                                    <a href="#about" class="btn-outline-custom">Learn More</a>
+                                </div>
+                            </div>
+                            <div class="col-lg-6 hero-visual">
+                                <div class="hero-image-wrap">
+                                    <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=800&h=800&fit=crop&auto=format" alt="Luxury fashion" loading="lazy" />
+                                    <div class="hero-floating-card card-1"><i class="fas fa-crown"></i> Editor's Pick</div>
+                                    <div class="hero-floating-card card-2"><i class="fas fa-fire"></i> Trending</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide hero-slide">
+                        <div class="row align-items-center">
+                            <div class="col-lg-6 hero-content">
+                                <span class="hero-badge">Seasonal</span>
+                                <h1 class="hero-title">Autumn <span class="gold">Collection</span></h1>
+                                <p class="hero-sub">Embrace the season with warm tones, luxurious textures, and timeless silhouettes.</p>
+                                <div class="hero-buttons">
+                                    <a href="#shop" class="btn-primary-custom">View Collection <i class="fas fa-arrow-right"></i></a>
+                                    <a href="#about" class="btn-outline-custom">Explore</a>
+                                </div>
+                            </div>
+                            <div class="col-lg-6 hero-visual">
+                                <div class="hero-image-wrap">
+                                    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=800&h=800&fit=crop&auto=format" alt="Luxury fashion" loading="lazy" />
+                                    <div class="hero-floating-card card-1"><i class="fas fa-leaf"></i> Autumn</div>
+                                    <div class="hero-floating-card card-2"><i class="fas fa-gem"></i> Luxury</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-pagination"></div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- Featured Collections -->
+    <section class="featured-section section-padding">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Curated For You</span>
+                <h2 class="section-title">Featured <span class="gold">Collections</span></h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <a href="#men" class="collection-card">
+                        <div class="collection-image" style="background:linear-gradient(135deg,#1a1a2e,#2d1b00);"><i class="fas fa-user-tie"></i></div>
+                        <div class="collection-overlay">
+                            <h5>Men's Collection</h5>
+                            <p>Explore timeless elegance for the modern gentleman.</p>
+                            <span class="btn-outline-custom btn-sm">Explore <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-4">
+                    <a href="#women" class="collection-card">
+                        <div class="collection-image" style="background:linear-gradient(135deg,#2d1b00,#1a1a2e);"><i class="fas fa-female"></i></div>
+                        <div class="collection-overlay">
+                            <h5>Women's Collection</h5>
+                            <p>Discover grace, beauty, and sophistication.</p>
+                            <span class="btn-outline-custom btn-sm">Explore <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-4">
+                    <a href="#categories" class="collection-card">
+                        <div class="collection-image" style="background:linear-gradient(135deg,#0f3460,#1a1a2e);"><i class="fas fa-gem"></i></div>
+                        <div class="collection-overlay">
+                            <h5>Accessories</h5>
+                            <p>The perfect finishing touch for any ensemble.</p>
+                            <span class="btn-outline-custom btn-sm">Explore <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- New Arrivals -->
+    <section class="products-section section-padding" id="new-arrivals">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Fresh Arrivals</span>
+                <h2 class="section-title">New <span class="gold">Arrivals</span></h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="swiper products-swiper" id="newArrivalsSwiper">
+                <div class="swiper-wrapper" id="newArrivalsGrid"></div>
+                <div class="swiper-pagination"></div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Best Sellers -->
+    <section class="products-section section-padding alt-bg" id="best-sellers">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Most Loved</span>
+                <h2 class="section-title">Best <span class="gold">Sellers</span></h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="swiper products-swiper" id="bestSellersSwiper">
+                <div class="swiper-wrapper" id="bestSellersGrid"></div>
+                <div class="swiper-pagination"></div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trending -->
+    <section class="products-section section-padding alt-bg" id="trending">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Trending Now</span>
+                <h2 class="section-title">Trending <span class="gold">Now</span></h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="swiper products-swiper" id="trendingSwiper">
+                <div class="swiper-wrapper" id="trendingGrid"></div>
+                <div class="swiper-pagination"></div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Editor's Choice -->
+    <section class="editor-section section-padding">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="editor-content">
+                        <span class="section-subtitle">Editor's Choice</span>
+                        <h2 class="section-title" style="font-size:3rem;">The <span class="gold">Signature</span> Collection</h2>
+                        <p class="editor-desc">Curated by our fashion editors, this collection represents the pinnacle of luxury craftsmanship.</p>
+                        <div class="editor-features">
+                            <div class="feature"><i class="fas fa-check-circle gold"></i> Premium Italian Leather</div>
+                            <div class="feature"><i class="fas fa-check-circle gold"></i> Handcrafted Excellence</div>
+                            <div class="feature"><i class="fas fa-check-circle gold"></i> Limited Edition Pieces</div>
+                        </div>
+                        <a href="#shop" class="btn-primary-custom">Shop Collection <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="editor-image-wrap">
+                        <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=800&h=600&fit=crop&auto=format" alt="Editor's Choice" loading="lazy" />
+                        <div class="editor-badge">LUXORA</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instagram -->
+    <section class="instagram-section section-padding">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Follow Us</span>
+                <h2 class="section-title">#LUXORA <span class="gold">Style</span></h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="instagram-grid">
+                <div class="insta-item"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=400&h=400&fit=crop&auto=format" alt="Instagram" loading="lazy" /></div>
+                <div class="insta-item"><img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=400&h=400&fit=crop&auto=format" alt="Instagram" loading="lazy" /></div>
+                <div class="insta-item"><img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=400&h=400&fit=crop&auto=format" alt="Instagram" loading="lazy" /></div>
+                <div class="insta-item"><img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=400&h=400&fit=crop&auto=format" alt="Instagram" loading="lazy" /></div>
+                <div class="insta-item"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=400&h=400&fit=crop&auto=format" alt="Instagram" loading="lazy" /></div>
+                <div class="insta-item"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=400&h=400&fit=crop&auto=format" alt="Instagram" loading="lazy" /></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials-section section-padding alt-bg">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Testimonials</span>
+                <h2 class="section-title">What Our <span class="gold">Clients Say</span></h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="swiper testimonials-swiper" id="testimonialsSwiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide"><div class="testimonial-card glass-card"><div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p class="testimonial-text">"LUXORA has completely transformed my wardrobe. The quality is unparalleled and the designs are timeless."</p><div class="testimonial-author"><div class="author-avatar">A</div><div><strong>Arjun Mehta</strong><span>Mumbai, India</span></div></div></div></div>
+                    <div class="swiper-slide"><div class="testimonial-card glass-card"><div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p class="testimonial-text">"The attention to detail and craftsmanship is extraordinary. Every piece feels like it was made just for me."</p><div class="testimonial-author"><div class="author-avatar">S</div><div><strong>Shreya Patel</strong><span>Delhi, India</span></div></div></div></div>
+                    <div class="swiper-slide"><div class="testimonial-card glass-card"><div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p class="testimonial-text">"LUXORA is my go-to for luxury fashion. The collection is curated beautifully and the customer service is world-class."</p><div class="testimonial-author"><div class="author-avatar">R</div><div><strong>Rahul Singh</strong><span>Bangalore, India</span></div></div></div></div>
+                    <div class="swiper-slide"><div class="testimonial-card glass-card"><div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p class="testimonial-text">"Finally a luxury brand that understands Indian consumers. The quality, fit, and style are absolutely perfect."</p><div class="testimonial-author"><div class="author-avatar">P</div><div><strong>Priya Kumar</strong><span>Chennai, India</span></div></div></div></div>
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter-section section-padding">
+        <div class="container">
+            <div class="newsletter-card glass-card">
+                <div class="newsletter-content">
+                    <h3>Subscribe to <span class="gold">LUXORA</span></h3>
+                    <p>Be the first to know about new collections, exclusive offers, and luxury events.</p>
+                    <div class="newsletter-form">
+                        <input type="email" id="newsletterEmail" placeholder="Enter your email address" />
+                        <button id="newsletterBtn">Subscribe <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                    <span class="newsletter-note"><i class="fas fa-lock"></i> No spam. Unsubscribe anytime.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- ========== SHOP ========== -->
+<div id="shop" class="page-section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-subtitle">All Products</span>
+            <h2 class="section-title">Shop <span class="gold">LUXORA</span></h2>
+            <div class="section-divider"></div>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-3">
+                <div class="glass-card">
+                    <h6>Filters</h6>
+                    <div class="mb-3">
+                        <label class="form-label">Category</label>
+                        <select class="form-select" id="shopCategoryFilter">
+                            <option value="all">All</option>
+                            <option value="Men">Men</option>
+                            <option value="Women">Women</option>
+                            <option value="Accessories">Accessories</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Price Range</label>
+                        <input type="range" class="form-range" id="shopPriceRange" min="0" max="100000" value="100000" />
+                        <div class="d-flex justify-content-between">
+                            <span>₹0</span>
+                            <span id="shopPriceDisplay">₹1,00,000</span>
+                        </div>
+                    </div>
+                    <button class="btn-primary-custom w-100" id="shopApplyFilters">Apply</button>
+                    <button class="btn-outline-custom w-100 mt-2" id="shopResetFilters">Reset</button>
+                </div>
+            </div>
+            <div class="col-lg-9">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span id="shopProductCount">0 products</span>
+                    <select class="form-select w-auto" id="shopSortBy">
+                        <option value="popularity">Popularity</option>
+                        <option value="newest">Newest</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                    </select>
+                </div>
+                <div class="product-grid" id="shopProducts"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ========== MEN ========== -->
+<div id="men" class="page-section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-subtitle">Men's Collection</span>
+            <h2 class="section-title">Men's <span class="gold">Luxury</span></h2>
+            <div class="section-divider"></div>
+        </div>
+        <div class="product-grid" id="menProducts"></div>
+    </div>
+</div>
+
+<!-- ========== WOMEN ========== -->
+<div id="women" class="page-section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-subtitle">Women's Collection</span>
+            <h2 class="section-title">Women's <span class="gold">Elegance</span></h2>
+            <div class="section-divider"></div>
+        </div>
+        <div class="product-grid" id="womenProducts"></div>
+    </div>
+</div>
+
+<!-- ========== CATEGORIES ========== -->
+<div id="categories" class="page-section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-subtitle">Browse</span>
+            <h2 class="section-title">Shop by <span class="gold">Category</span></h2>
+            <div class="section-divider"></div>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4"><div class="category-card" onclick="navigateTo('men')"><i class="fas fa-user-tie"></i><h5>Men</h5><p>Explore men's luxury fashion</p></div></div>
+            <div class="col-md-4"><div class="category-card" onclick="navigateTo('women')"><i class="fas fa-female"></i><h5>Women</h5><p>Discover women's elegance</p></div></div>
+            <div class="col-md-4"><div class="category-card" onclick="navigateTo('shop')"><i class="fas fa-gem"></i><h5>All Accessories</h5><p>Bags, watches, perfumes &amp; more</p></div></div>
+        </div>
+    </div>
+</div>
+
+<!-- ========== ABOUT ========== -->
+<div id="about" class="page-section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-subtitle">Our Story</span>
+            <h2 class="section-title">About <span class="gold">LUXORA</span></h2>
+            <div class="section-divider"></div>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="glass-card">
+                    <p style="font-size:1.1rem;color:var(--text-secondary);line-height:1.8;">
+                        <strong>LUXORA</strong> is a luxury fashion house born from a passion for timeless elegance and exceptional craftsmanship. We curate collections that blend heritage with modernity, offering discerning clients a curated selection of premium apparel, accessories, and lifestyle pieces.
+                    </p>
+                    <p style="color:var(--text-secondary);line-height:1.8;">
+                        Every piece in our collection is chosen for its quality, design, and ability to transcend seasons. We believe in sustainable luxury – creating pieces that last a lifetime and become treasured heirlooms.
+                    </p>
+                    <div class="row g-3 mt-4">
+                        <div class="col-6 col-md-3 text-center"><div style="font-size:2rem;font-weight:700;color:var(--gold);">10+</div><div style="color:var(--text-muted);font-size:0.85rem;">Years of Excellence</div></div>
+                        <div class="col-6 col-md-3 text-center"><div style="font-size:2rem;font-weight:700;color:var(--gold);">500+</div><div style="color:var(--text-muted);font-size:0.85rem;">Happy Clients</div></div>
+                        <div class="col-6 col-md-3 text-center"><div style="font-size:2rem;font-weight:700;color:var(--gold);">100%</div><div style="color:var(--text-muted);font-size:0.85rem;">Authentic Products</div></div>
+                        <div class="col-6 col-md-3 text-center"><div style="font-size:2rem;font-weight:700;color:var(--gold);">4.9★</div><div style="color:var(--text-muted);font-size:0.85rem;">Average Rating</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ========== CONTACT ========== -->
+<div id="contact" class="page-section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-subtitle">Get In Touch</span>
+            <h2 class="section-title">Contact <span class="gold">Us</span></h2>
+            <div class="section-divider"></div>
+        </div>
+        <div class="row g-4 justify-content-center">
+            <div class="col-lg-6">
+                <div class="glass-card">
+                    <h5>We'd love to hear from you</h5>
+                    <p class="text-secondary">For inquiries about orders, collections, or collaborations, reach out to us.</p>
+                    <div class="contact-item d-flex align-items-center gap-3 py-2 border-bottom" style="border-color:var(--border-color)!important;">
+                        <i class="fas fa-envelope" style="color:var(--gold);width:30px;"></i>
+                        <div><strong>Email</strong><br/>hello@luxora.com</div>
+                    </div>
+                    <div class="contact-item d-flex align-items-center gap-3 py-2 border-bottom" style="border-color:var(--border-color)!important;">
+                        <i class="fas fa-phone" style="color:var(--gold);width:30px;"></i>
+                        <div><strong>Phone</strong><br/>+91 1800 123 4567</div>
+                    </div>
+                    <div class="contact-item d-flex align-items-center gap-3 py-2" style="border-color:var(--border-color)!important;">
+                        <i class="fas fa-map-marker-alt" style="color:var(--gold);width:30px;"></i>
+                        <div><strong>Location</strong><br/>Mumbai, India</div>
+                    </div>
+                    <div class="mt-3 d-flex gap-3">
+                        <a href="#" style="color:var(--text-secondary);font-size:1.2rem;"><i class="fab fa-instagram"></i></a>
+                        <a href="#" style="color:var(--text-secondary);font-size:1.2rem;"><i class="fab fa-facebook"></i></a>
+                        <a href="#" style="color:var(--text-secondary);font-size:1.2rem;"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================================
+FOOTER
+============================================================ -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col brand-col">
+                <div class="footer-brand">
+                    <span class="brand-logo">LUX<span class="gold">ORA</span></span>
+                    <span class="brand-tagline">Luxury Redefined.</span>
+                </div>
+                <p>Discover the pinnacle of luxury fashion. Timeless elegance, exceptional craftsmanship, and unparalleled quality.</p>
+                <div class="footer-social">
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h6>Shop</h6>
+                <a href="#men">Men</a>
+                <a href="#women">Women</a>
+                <a href="#categories">Accessories</a>
+                <a href="#shop">All Products</a>
+            </div>
+            <div class="footer-col">
+                <h6>Support</h6>
+                <a href="#contact">Contact Us</a>
+                <a href="#faq">FAQ</a>
+                <a href="#privacy">Privacy Policy</a>
+                <a href="#terms">Terms &amp; Conditions</a>
+            </div>
+            <div class="footer-col">
+                <h6>My Account</h6>
+                <a href="#login">Login</a>
+                <a href="#register">Register</a>
+                <a href="#profile">Profile</a>
+                <a href="#orders">Orders</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 LUXORA — Luxury Redefined. All rights reserved.</p>
+            <div class="footer-payments">
+                <i class="fab fa-cc-visa"></i>
+                <i class="fab fa-cc-mastercard"></i>
+                <i class="fab fa-cc-amex"></i>
+                <i class="fab fa-cc-paypal"></i>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- ============================================================
+BACK TO TOP
+============================================================ -->
+<button id="backToTop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+
+<!-- ============================================================
+SCRIPTS
+============================================================ -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js">
+</script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js">
+</script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js">
+</script>
+
+<!-- Custom JS -->
+<script src="app.js"></script>
+</body>
+</html>
